@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Dream Flight | Smart Flight Booking Platform</title>
+  <!-- Font Awesome 6 + Google Fonts (Inter) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* ========== TOP OFFER BAR CAROUSEL ========== */
+    .top-offer-bar {
+      background: linear-gradient(95deg, #f97316, #dc2626);
+      color: white;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      position: relative;
+      z-index: 102;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .offer-carousel {
+      display: inline-flex;
+      gap: 40px;
+      animation: scrollOffers 20s linear infinite;
+    }
+    .offer-carousel span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    @keyframes scrollOffers {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .offer-close {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: white;
+      cursor: pointer;
+      border-radius: 40px;
+      padding: 4px 12px;
+      font-size: 0.7rem;
+      font-weight: bold;
+      z-index: 103;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+    }
+    .btn-primary {
+      background: #1e3a8a;
+      color: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .btn-primary:hover {
+      background: #2563eb;
+      transform: translateY(-2px);
+    }
+    .btn-whatsapp {
+      background: #25D366;
+      color: white;
+    }
+    .btn-whatsapp:hover {
+      background: #128C7E;
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.15);
+    }
+
+    /* Header */
+    .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border-bottom: 1px solid rgba(255,255,255,0.18);
+
+  box-shadow:
+    0 8px 32px rgba(0,0,0,0.08),
+    inset 0 1px 0 rgba(255,255,255,0.25);
+}
+    .nav-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .logo-icon {
+      background: #1e3a8a;
+      padding: 8px 10px;
+      border-radius: 14px;
+      color: white;
+      font-size: 1.4rem;
+    }
+    .logo-text {
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: #0f172a;
+    }
+    .logo-text span { color: #2563eb; }
+    
+    .nav-links { display: flex; gap: 8px; }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.95rem;
+    }
+    .nav-btn:hover { background: #eef2ff; }
+    .nav-active { background: #1e3a8a; color: white; }
+
+   /* ================= MOBILE MENU ================= */
+
+
+  
+  
+  
+  /* ================= HAMBURGER ================= */
+
+.hamburger {
+  display: none;
+  width: 34px;
+  height: 26px;
+
+  position: relative;
+  cursor: pointer;
+  z-index: 120;
+
+  flex-direction: column;
+  justify-content: space-between;
+
+  transition: 0.3s ease;
+}
+
+/* Lines */
+.hamburger span {
+  width: 100%;
+  height: 3.5px;
+
+  background: blue;
+
+  border-radius: 20px;
+
+  transition: all 0.35s ease;
+
+  transform-origin: center;
+
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* Top Line */
+.hamburger span:nth-child(1) {
+  width: 100%;
+}
+
+/* Middle Line */
+.hamburger span:nth-child(2) {
+  width: 75%;
+  margin-left: auto;
+}
+
+/* Bottom Line */
+.hamburger span:nth-child(3) {
+  width: 100%;
+}
+
+/* Hover Effect */
+.hamburger:hover span:nth-child(2) {
+  width: 100%;
+}
+
+/* ACTIVE STATE */
+
+.hamburger.active span:nth-child(1) {
+  transform: translateY(11px) rotate(45deg);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+  transform: translateX(20px);
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: translateY(-11px) rotate(-45deg);
+}
+
+/* Mobile Only */
+@media (max-width: 780px) {
+
+  .hamburger {
+    display: flex;
+  }
+
+}
+  
+
+/* Premium Half Sidebar */
+.mobile-dropdown {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 78%;
+  max-width: 340px;
+  height: 100vh;
+
+  background: rgba(255,255,255,0.82);
+  backdrop-filter: blur(18px);
+
+  z-index: 105;
+
+  transform: translateX(100%);
+  transition: transform 0.38s cubic-bezier(0.2, 0.9, 0.4, 1);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+
+  box-shadow: -10px 0 40px rgba(0,0,0,0.15);
+  border-left: 1px solid rgba(255,255,255,0.2);
+}
+
+.mobile-dropdown.open {
+  transform: translateX(0);
+}
+
+/* Premium Menu Items */
+.mobile-dropdown button {
+  background: rgba(255,255,255,0.7);
+  border: 1px solid #e2e8f0;
+
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #0f172a;
+
+  padding: 16px 20px;
+  width: 85%;
+
+  border-radius: 18px;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+
+  box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+
+  opacity: 0;
+  transform: translateX(30px);
+
+  animation: slideMenuItems 0.45s forwards;
+}
+
+/* Stagger Animation */
+.mobile-dropdown button:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.mobile-dropdown button:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.mobile-dropdown button:nth-child(4) {
+  animation-delay: 0.24s;
+}
+
+.mobile-dropdown button:nth-child(5) {
+  animation-delay: 0.32s;
+}
+
+.mobile-dropdown button:nth-child(6) {
+  animation-delay: 0.40s;
+}
+
+/* Hover */
+.mobile-dropdown button:hover {
+  background: #1e3a8a;
+  color: white;
+
+  transform: translateX(6px);
+
+  box-shadow: 0 10px 24px rgba(30,58,138,0.25);
+}
+
+/* Close Button */
+.close-mobile-menu {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+
+  font-size: 2rem;
+
+  background: rgba(255,255,255,0.8);
+  border: none;
+
+  width: 50px;
+  height: 50px;
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+
+  transition: 0.25s ease;
+}
+
+.close-mobile-menu:hover {
+  background: #1e3a8a;
+  color: white;
+  transform: rotate(90deg);
+}
+
+/* Menu Item Animation */
+@keyframes slideMenuItems {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Mobile Visibility */
+@media (max-width: 780px) {
+  .nav-links {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}
+    @media (max-width: 780px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+    }
+
+ /* ================= HERO ================= */
+
+.hero {
+  position: relative;
+  height: 92vh;
+  min-height: 650px;
+
+  display: flex;
+  align-items: center;
+
+  overflow: hidden;
+}
+
+/* HERO SLIDES */
+.hero-slide {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  opacity: 0;
+
+  animation: heroSlider 24s infinite;
+}
+
+/* Image Timing */
+.hero-slide:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.hero-slide:nth-child(2) {
+  animation-delay: 8s;
+}
+
+.hero-slide:nth-child(3) {
+  animation-delay: 16s;
+}
+
+/* Smooth Animation */
+@keyframes heroSlider {
+
+  0% {
+    opacity: 0;
+    transform: scale(1);
+  }
+
+  8% {
+    opacity: 1;
+  }
+
+  30% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+
+  38% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+
+/* Overlay */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(0,0,0,0.75),
+      rgba(0,0,0,0.45)
+    );
+
+  z-index: 2;
+}
+
+/* Hero Content */
+.hero-content {
+  position: relative;
+  z-index: 5;
+
+  max-width: 760px;
+
+  padding: 45px;
+
+  border-radius: 34px;
+
+  background: rgba(255,255,255,0.12);
+
+  backdrop-filter: blur(1px);
+
+  color: white;
+
+  margin-left: 60px;
+
+  animation: fadeUp 1s ease;
+}
+
+/* Fade Animation */
+@keyframes fadeUp {
+
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Badge */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  background: rgba(255,255,255,0.18);
+
+  backdrop-filter: blur(8px);
+
+  padding: 8px 18px;
+
+  border-radius: 50px;
+
+  font-size: 0.9rem;
+  font-weight: 600;
+
+  margin-bottom: 24px;
+}
+
+/* Title */
+.hero-content h1 {
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1.1;
+
+  margin-bottom: 22px;
+}
+
+/* Paragraph */
+.hero-content p {
+  font-size: 1.15rem;
+  line-height: 1.7;
+
+  opacity: 0.95;
+
+  margin-bottom: 34px;
+
+  max-width: 620px;
+}
+
+/* Buttons */
+.hero-btns {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+
+/* =========================
+   MOBILE RESPONSIVE HERO
+========================= */
+/* =========================
+   MOBILE RESPONSIVE HERO
+========================= */
+
+@media (max-width: 768px) {
+
+  .hero {
+    min-height: auto;
+    padding: 90px 20px 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hero-content {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    font-size: 0.85rem;
+    padding: 10px 18px;
+    border-radius: 30px;
+
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .hero-content h1 {
+    font-size: 2.3rem;
+    line-height: 1.2;
+    margin-bottom: 18px;
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+    line-height: 1.7;
+
+    margin-bottom: 30px;
+    padding: 0 10px;
+  }
+
+  .hero-btns {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 15px;
+  }
+
+  .hero-btns .btn {
+    width: 100%;
+    max-width: 320px;
+
+    padding: 15px 20px;
+    border-radius: 14px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    font-size: 1rem;
+  }
+
+}
+    /* Search Flight Section */
+    .search-section {
+      background: white;
+      margin-top: -50px;
+      position: relative;
+      z-index: 10;
+      border-radius: 32px;
+      box-shadow: 0 20px 35px -10px rgba(0,0,0,0.1);
+      padding: 32px;
+      max-width: 1100px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .search-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      align-items: end;
+    }
+    .search-field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .search-field label {
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: #475569;
+    }
+    .search-field input, .search-field select {
+      padding: 12px 16px;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      font-family: inherit;
+      background: #f8fafc;
+    }
+    .search-btn {
+      background: #1e3a8a;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 40px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .search-btn:hover { background: #2563eb; }
+
+    /* Airline Partners */
+    .airline-partners {
+      background: white;
+      padding: 60px 0;
+      text-align: center;
+    }
+    .airline-logos {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 48px;
+      margin-top: 32px;
+    }
+    .airline-logos img {
+      height: 50px;
+      filter: grayscale(100%);
+      opacity: 0.7;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .airline-logos img:hover {
+      filter: grayscale(0);
+      opacity: 1;
+      transform: scale(1.05);
+    }
+
+    /* Destination & Deals Cards */
+    .destinations, .deals-section, .testimonials, .categories, .faq-section {
+      padding: 70px 0;
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .section-title h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+    .dest-card, .deal-card {
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+      transition: 0.3s;
+    }
+    .dest-card:hover, .deal-card:hover { transform: translateY(-8px); }
+    .dest-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .dest-info, .deal-info {
+      padding: 20px;
+    }
+    .price-tag {
+      font-weight: 800;
+      color: #1e3a8a;
+      font-size: 1.3rem;
+    }
+    .timer {
+      background: #fef3c7;
+      padding: 4px 12px;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #b45309;
+      display: inline-block;
+    }
+  /* Booking Action Buttons */
+#bookingActions{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+  animation: fadeButtons 0.4s ease;
+}
+
+#bookingActions .btn{
+  min-width: 180px;
+  justify-content: center;
+}
+
+@keyframes fadeButtons{
+  from{
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to{
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media(max-width:768px){
+
+  #bookingActions{
+    flex-direction: column;
+  }
+
+  #bookingActions .btn{
+    width: 100%;
+  }
+
+}
+
+    /* Why Choose Us / Trust Badges */
+    .why-grid, .trust-badges {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 32px;
+    }
+    .why-card {
+      text-align: center;
+      padding: 28px 20px;
+      border-radius: 28px;
+      background: #f8fafc;
+    }
+    .trust-badge-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #f1f5f9;
+      padding: 16px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    /* Testimonials */
+    .testimonial-card {
+      background: white;
+      padding: 24px;
+      border-radius: 28px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+    }
+    .stars { color: #fbbf24; margin: 12px 0; }
+    .verified { color: #22c55e; font-size: 0.7rem; }
+
+    /* How It Works */
+    .steps {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .step {
+      flex: 1;
+      text-align: center;
+      padding: 24px;
+      background: white;
+      border-radius: 28px;
+    }
+    .step-number {
+      width: 50px;
+      height: 50px;
+      background: #1e3a8a;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin: 0 auto 16px;
+    }
+
+  
+  /* ================= COMPANY FLOW ================= */
+
+.company-flow-section {
+  background: white;
+
+  padding: 30px 0;
+
+  overflow: hidden;
+
+  position: relative;
+}
+
+/* Fade Edges */
+.company-flow-section::before,
+.company-flow-section::after {
+  content: "";
+
+  position: absolute;
+  top: 0;
+
+  width: 120px;
+  height: 100%;
+
+  z-index: 2;
+}
+
+.company-flow-section::before {
+  left: 0;
+
+  background:
+    linear-gradient(
+      to right,
+      #ffffff,
+      transparent
+    );
+}
+
+.company-flow-section::after {
+  right: 0;
+
+  background:
+    linear-gradient(
+      to left,
+      #ffffff,
+      transparent
+    );
+}
+
+/* Track */
+.company-flow-track {
+  display: flex;
+  align-items: center;
+  gap: 80px;
+
+  width: max-content;
+
+  animation: companyFlow 28s linear infinite;
+}
+
+/* Auto Scroll */
+@keyframes companyFlow {
+
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Logo Box */
+.company-logo {
+  min-width: 180px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  opacity: 0.75;
+
+  transition: 0.3s ease;
+}
+
+.company-logo:hover {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+/* Logo Image */
+.company-logo img {
+  max-width: 160px;
+  height: 45px;
+
+  object-fit: contain;
+
+  filter: grayscale(100%);
+  transition: 0.3s ease;
+}
+
+.company-logo:hover img {
+  filter: grayscale(0%);
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+
+  .company-flow-track {
+    gap: 50px;
+  }
+
+  .company-logo {
+    min-width: 120px;
+  }
+
+  .company-logo img {
+    max-width: 110px;
+    height: 34px;
+  }
+
+}
+  
+  
+    /* FAQ Accordion */
+    .faq-item {
+      background: white;
+      margin-bottom: 16px;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .faq-question {
+      padding: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      background: white;
+    }
+    .faq-answer {
+      padding: 0 20px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      color: #475569;
+    }
+    .faq-item.active .faq-answer {
+      padding: 0 20px 20px 20px;
+      max-height: 200px;
+    }
+
+  /* CONTACT + MAP SECTION */
+
+.contact-map-section {
+  padding: 80px 0;
+  background: #ffffff;
+}
+
+.contact-map-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 32px;
+  align-items: stretch;
+}
+
+.contact-info-card {
+  background: #f8fafc;
+  padding: 36px;
+  border-radius: 30px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.contact-info-card h3 {
+  font-size: 2rem;
+  margin-bottom: 24px;
+  color: #0f172a;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+  color: #334155;
+  font-weight: 500;
+}
+
+.contact-item i {
+  width: 42px;
+  height: 42px;
+  background: #1e3a8a;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.map-card {
+  border-radius: 30px;
+  overflow: hidden;
+  min-height: 420px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.map-card iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* MOBILE */
+
+@media (max-width: 900px) {
+
+  .contact-map-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .map-card {
+    min-height: 320px;
+  }
+
+}
+  
+    /* Newsletter + Map Section */
+    .newsletter {
+      background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+      color: white;
+      padding: 60px 0;
+      text-align: center;
+    }
+    .newsletter-form {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+    .newsletter-form input {
+      padding: 14px 24px;
+      border-radius: 60px;
+      border: none;
+      width: 280px;
+    }
+
+    /* Sticky Mobile CTA */
+    .mobile-sticky-cta {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: white;
+      display: none;
+      justify-content: space-around;
+      padding: 12px 16px;
+      box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+      z-index: 200;
+      border-top: 1px solid #e2e8f0;
+      transition: transform 0.35s ease;
+    }
+  
+.mobile-sticky-cta.hide-bottom-nav{
+  transform: translateY(120%);
+}
+  
+    .mobile-sticky-cta a, .mobile-sticky-cta button {
+      flex: 1;
+      text-align: center;
+      background: none;
+      border: none;
+      font-weight: 600;
+      padding: 10px;
+      border-radius: 40px;
+      cursor: pointer;
+    }
+    @media (max-width: 768px) {
+      .mobile-sticky-cta { display: flex; }
+      body { padding-bottom: 70px; }
+    }
+
+    /* Live Activity */
+    .live-activity {
+  position: fixed;
+  bottom: 100px;
+  left: -400px;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 12px 18px;
+  border-radius: 50px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.14);
+  font-size: 0.82rem;
+  font-weight: 500;
+  z-index: 150;
+  border-left: 4px solid #25D366;
+  opacity: 0;
+  max-width: 320px;
+
+  transition:
+    left 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.7s ease,
+    transform 0.7s ease;
+
+  transform: translateY(20px) scale(0.96);
+}
+
+.live-activity.show {
+  left: 20px;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.live-activity.hide {
+  left: -400px;
+  opacity: 0;
+  transform: translateY(10px) scale(0.96);
+}
+
+@media (max-width:768px){
+
+  .live-activity{
+    bottom: 90px;
+    max-width: 260px;
+    font-size: 0.75rem;
+    padding: 10px 14px;
+  }
+
+}
+
+    .footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 48px 0 24px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 32px;
+    }
+  .footer-bottom{
+    
+   padding-top:60px;
+    text-align: center;
+  }
+    .floating-whatsapp {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 60px;
+      height: 60px;
+      background: #25D366;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      z-index: 999;
+      text-decoration: none;
+    }
+    .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #1e293b; color: white; padding: 12px 24px; border-radius: 60px; z-index: 1000; opacity: 0; transition: 0.25s; }
+    .toast.show { opacity: 1; }
+  
+  
+  
+  /* =========================
+   AIRLINE PILLS
+========================= */
+
+.airline-pill {
+  background: white;
+  padding: 14px 24px;
+
+  border-radius: 50px;
+
+  font-weight: 700;
+  font-size: 1rem;
+
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+
+  transition: 0.3s ease;
+
+  border: 1px solid #e2e8f0;
+
+  cursor: pointer;
+}
+
+.airline-pill:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.12);
+}
+
+/* =========================
+   FLOWING COMPANY TEXT
+========================= */
+
+.company-text {
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+
+  color: white;
+
+  padding: 14px 28px;
+
+  border-radius: 50px;
+
+  font-weight: 700;
+
+  white-space: nowrap;
+
+  box-shadow: 0 10px 24px rgba(37,99,235,0.2);
+
+  transition: 0.3s ease;
+}
+
+.company-text:hover {
+  transform: scale(1.05);
+}
+
+/* =========================
+   MOBILE FIXES
+========================= */
+
+@media (max-width: 768px) {
+
+  .section-title h2 {
+    font-size: 1.8rem;
+  }
+
+  .search-section {
+    padding: 24px 18px;
+    border-radius: 24px;
+  }
+
+  .search-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .search-btn {
+    width: 100%;
+  }
+
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .steps {
+    flex-direction: column;
+  }
+
+  .step {
+    width: 100%;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .airline-logos {
+    gap: 18px;
+  }
+
+  .airline-pill {
+    width: 100%;
+    text-align: center;
+  }
+
+}
+  
+  
+  </style>
+</head>
+<body>
+
+<div id="app">
+  <div id="topOfferBar" class="top-offer-bar">
+    <div class="offer-carousel">
+      <span>🔥 Summer Sale: Up to 30% off on International flights</span>
+      <span>✨ Get ₹500 Cashback on UPI payments</span>
+      <span>✈️ Free Date Change on Domestic bookings</span>
+      <span>🔥 Summer Sale: Up to 30% off on International flights</span>
+    </div>
+    <button class="offer-close" onclick="closeOfferBar()">✕</button>
+  </div>
+
+  <header class="site-header"><div class="nav-flex"><div class="logo" onclick="scrollToTop()"><div class="logo-icon"><i class="fas fa-plane-departure"></i></div><div class="logo-text">Dream <span>Flight</span></div></div><div class="nav-links"><button class="nav-btn nav-active" data-page="home" onclick="scrollToHome()">Home</button><button class="nav-btn" onclick="scrollToSearch()">Search</button><button class="nav-btn" onclick="scrollToDeals()">Deals</button><button class="nav-btn" onclick="scrollToContact()">Contact</button></div><div class="hamburger" id="hamburgerIcon" onclick="toggleMobileMenu()"><span></span><span></span><span></span></div></div></header>
+  <div id="mobileFullMenu" class="mobile-dropdown"><button class="close-mobile-menu" onclick="toggleMobileMenu()"><i class="fas fa-times"></i></button><button onclick="scrollToHome(); toggleMobileMenu()">Home</button><button onclick="scrollToSearch(); toggleMobileMenu()">Search Flights</button><button onclick="scrollToDeals(); toggleMobileMenu()">Deals</button><button onclick="scrollToContact(); toggleMobileMenu()">Contact</button></div>
+
+  <main>
+    <!-- Hero -->
+    <!-- Hero Section -->
+<section class="hero">
+
+  <!-- Hero Slides -->
+  <img
+    src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=1600&auto=format&fit=crop"
+    class="hero-slide"
+    alt="Flight">
+
+  <img
+    src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1600&auto=format&fit=crop"
+    class="hero-slide"
+    alt="Beach">
+
+  <img
+    src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?q=80&w=1600&auto=format&fit=crop"
+    class="hero-slide"
+    alt="Travel">
+
+  <!-- Overlay -->
+  <div class="hero-overlay"></div>
+
+  <!-- Hero Content -->
+  <div class="hero-content">
+
+    <span class="hero-badge">
+      <i class="fas fa-check-circle"></i>
+      India's Trusted Flight Assistant
+    </span>
+
+    <h1>
+      Fly Smarter <br>
+      With Manual Expertise
+    </h1>
+
+    <p>
+      Best approximate airfares, WhatsApp ticket delivery,
+      24/7 human travel support.
+    </p>
+
+    <div class="hero-btns">
+
+      <button class="btn btn-primary" onclick="scrollToSearch()">
+        <i class="fas fa-search"></i>
+        Search Flights
+      </button>
+
+      <button
+        class="btn btn-whatsapp"
+        onclick="window.open('https://wa.me/919876543210','_blank')">
+
+        <i class="fab fa-whatsapp"></i>
+        WhatsApp
+
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+    <!-- Search Flights Section -->
+<div class="container" id="searchSection" style="margin-top: -30px;">
+
+  <div class="search-section">
+
+    <h3 style="margin-bottom: 20px;">
+      ✈️ Find Your Flight
+    </h3>
+
+    <div class="search-grid">
+
+      <div class="search-field">
+        <label>From</label>
+        <input type="text" id="fromCity" placeholder="Kolkata (CCU)">
+      </div>
+
+      <div class="search-field">
+        <label>To</label>
+        <input type="text" id="toCity" placeholder="Delhi (DEL)">
+      </div>
+
+      <div class="search-field">
+        <label>Date</label>
+        <input type="date" id="flightDate">
+      </div>
+
+      <div class="search-field">
+        <label>Passengers</label>
+        <select id="passengers">
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+          <option>4</option>
+        </select>
+      </div>
+
+      <button class="search-btn" onclick="searchFlightEstimate()">
+        <i class="fas fa-paper-plane"></i>
+        Get Best Fare
+      </button>
+
+    </div>
+
+    <!-- Fare Result -->
+    <div id="estimateResult"
+      style="margin-top: 20px; font-weight: 500;">
+    </div>
+
+    <!-- Booking Buttons -->
+    <div id="bookingActions"
+      style="display:none; margin-top:20px; gap:14px; flex-wrap:wrap;">
+
+      <button class="btn btn-primary"
+        onclick="scrollToContact()">
+
+        <i class="fas fa-ticket-alt"></i>
+        Book Now
+
+      </button>
+
+      <button class="btn btn-whatsapp"
+        onclick="window.open('https://wa.me/919876543210','_blank')">
+
+        <i class="fab fa-whatsapp"></i>
+        Contact Now
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+    <!-- Airline Partners -->
+    <section class="airline-partners">
+  <div class="container">
+    
+    <h2>✈️ Trusted Airline Partners</h2>
+
+    <div class="airline-logos">
+
+      <div class="airline-pill">✈️ IndiGo</div>
+      <div class="airline-pill">🇮🇳 Air India</div>
+      <div class="airline-pill">🌤️ Akasa Air</div>
+      <div class="airline-pill">🔥 SpiceJet</div>
+      <div class="airline-pill">💎 Vistara</div>
+
+    </div>
+
+  </div>
+</section>
+
+    <!-- Popular Destinations -->
+    <section class="destinations"><div class="container"><div class="section-title"><h2>🔥 Popular Destinations</h2><p>Best starting prices</p></div><div class="grid-4"><div class="dest-card"><img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?q=80&w=400" alt="Delhi"><div class="dest-info"><h3>Kolkata → Delhi</h3><p class="price-tag">₹5,200*</p><small>✈️ 2h 15m • ⛅ 28°C</small></div></div><div class="dest-card"><img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?q=80&w=400" alt="Goa"><div class="dest-info"><h3>Mumbai → Goa</h3><p class="price-tag">₹3,199*</p><small>✈️ 1h 20m • ☀️ 32°C</small></div></div><div class="dest-card"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=400" alt="Dubai"><div class="dest-info"><h3>Bangalore → Dubai</h3><p class="price-tag">₹18,999*</p><small>✈️ 4h 10m • 🌆 35°C</small></div></div><div class="dest-card"><img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?q=80&w=400" alt="Bangkok"><div class="dest-info"><h3>Kolkata → Bangkok</h3><p class="price-tag">₹12,499*</p><small>✈️ 2h 50m • 🌴 30°C</small></div></div></div></div></section>
+
+    <!-- Flight Deals + Timer -->
+    <section class="deals-section" id="dealsSection"><div class="container"><div class="section-title"><h2>⚡ Today's Hot Deals</h2></div><div class="grid-4"><div class="deal-card"><div class="deal-info"><span class="timer"><i class="far fa-clock"></i> <span class="countdown" data-hours="4">04:00:00</span></span><h3>Delhi → Dubai</h3><p class="price-tag">₹18,999</p><button class="btn btn-primary" style="margin-top: 12px; width:100%;" onclick="showToast('Request sent! Admin will confirm')">Book Now</button></div></div><div class="deal-card"><div class="deal-info"><span class="timer"><i class="far fa-clock"></i> <span class="countdown" data-hours="6">06:00:00</span></span><h3>Kolkata → Bangkok</h3><p class="price-tag">₹12,499</p><button class="btn btn-primary" style="margin-top:12px; width:100%;" onclick="showToast('Request sent!')">Book Now</button></div></div><div class="deal-card"><div class="deal-info"><span class="timer"><i class="far fa-clock"></i> <span class="countdown" data-hours="2">02:00:00</span></span><h3>Mumbai → Singapore</h3><p class="price-tag">₹21,999</p><button class="btn btn-primary" style="margin-top:12px; width:100%;" onclick="showToast('Request sent!')">Book Now</button></div></div><div class="deal-card"><div class="deal-info"><span class="timer"><i class="far fa-clock"></i> <span class="countdown" data-hours="10">10:00:00</span></span><h3>Chennai → Kuala Lumpur</h3><p class="price-tag">₹15,499</p><button class="btn btn-primary" style="margin-top:12px; width:100%;" onclick="showToast('Request sent!')">Book Now</button></div></div></div></div></section>
+
+    <!-- Why Choose Us + Trust Badges -->
+    <section class="why-us" style="background: white; padding: 60px 0;"><div class="container"><div class="section-title"><h2>Why Choose Dream Flight ?</h2></div><div class="why-grid"><div class="why-card"><i class="fas fa-lock" style="font-size: 2rem; color:#1e3a8a;"></i><h3>Secure Payment</h3><p>UPI / Cards / NetBanking</p></div><div class="why-card"><i class="fab fa-whatsapp" style="font-size: 2rem; color:#25D366;"></i><h3>Instant Support</h3><p>24/7 WhatsApp assistance</p></div><div class="why-card"><i class="fas fa-chart-line" style="font-size: 2rem;"></i><h3>Manual Price Compare</h3><p>We find lowest fares manually</p></div><div class="why-card"><i class="fas fa-hand-holding-usd" style="font-size: 2rem;"></i><h3>Refund Assistance</h3><p>Full refund support</p></div></div><div class="trust-badges" style="margin-top: 40px;"><div class="trust-badge-item"><i class="fas fa-shield-alt"></i> Secure Payments (PCI DSS)</div><div class="trust-badge-item"><i class="fas fa-building"></i> GST Registered</div><div class="trust-badge-item"><i class="fas fa-check-circle"></i> Verified Business</div><div class="trust-badge-item"><i class="fas fa-google-pay"></i> UPI Accepted</div></div></div></section>
+
+    <!-- How It Works -->
+    <section style="background:#f1f5f9; padding: 70px 0;"><div class="container"><div class="section-title"><h2>📌 How It Works</h2></div><div class="steps"><div class="step"><div class="step-number">1</div><h3>Search Flight</h3><p>Enter route & date</p></div><div class="step"><div class="step-number">2</div><h3>Get Manual Fare</h3><p>We find best price</p></div><div class="step"><div class="step-number">3</div><h3>Pay Securely</h3><p>UPI / Card / NetBanking</p></div><div class="step"><div class="step-number">4</div><h3>Ticket on WhatsApp</h3><p>Get PNR instantly</p></div></div></div></section>
+
+    <!-- Testimonials -->
+    <section class="testimonials"><div class="container"><div class="section-title"><h2>⭐ 1000+ Happy Travelers</h2></div><div class="grid-4"><div class="testimonial-card"><div class="stars">★★★★★</div><p>"Got cheapest flight to Dubai. WhatsApp support was super fast!"</p><div><strong>Rahul Sharma</strong> <span class="verified"><i class="fas fa-check-circle"></i> Verified Buyer</span></div></div><div class="testimonial-card"><div class="stars">★★★★★</div><p>"Manual price comparison saved me ₹4000! Highly recommended."</p><div><strong>Priya Verma</strong> <span class="verified"><i class="fas fa-check-circle"></i> Verified</span></div></div><div class="testimonial-card"><div class="stars">★★★★★</div><p>"Received ticket within 2 hours on WhatsApp. Trustworthy service."</p><div><strong>Amit Patel</strong> <span class="verified"><i class="fas fa-check-circle"></i> Verified</span></div></div></div></div></section>
+    
+    <!-- FLOWING COMPANY TEXT BANNER -->
+<section class="company-flow-section">
+
+  <div class="company-flow-track">
+
+    <div class="company-text">✈️ IndiGo Airlines</div>
+    <div class="company-text">🇮🇳 Air India</div>
+    <div class="company-text">🔥 SpiceJet</div>
+    <div class="company-text">🌤️ Akasa Air</div>
+    <div class="company-text">💎 Vistara</div>
+    <div class="company-text">🌏 Emirates</div>
+    <div class="company-text">🛫 Qatar Airways</div>
+    <div class="company-text">⭐ Singapore Airlines</div>
+
+    <!-- DUPLICATE FOR SMOOTH LOOP -->
+
+    <div class="company-text">✈️ IndiGo Airlines</div>
+    <div class="company-text">🇮🇳 Air India</div>
+    <div class="company-text">🔥 SpiceJet</div>
+    <div class="company-text">🌤️ Akasa Air</div>
+    <div class="company-text">💎 Vistara</div>
+    <div class="company-text">🌏 Emirates</div>
+    <div class="company-text">🛫 Qatar Airways</div>
+    <div class="company-text">⭐ Singapore Airlines</div>
+
+  </div>
+
+</section>
+
+    <!-- FAQ Accordion -->
+    <section class="faq-section"><div class="container"><div class="section-title"><h2>❓ Frequently Asked Questions</h2></div><div class="faq-item"><div class="faq-question">Is payment secure? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Yes, we use encrypted UPI and card gateways. 100% secure.</div></div><div class="faq-item"><div class="faq-question">How do I receive my ticket? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">After payment, we send E-ticket PDF on WhatsApp & Email instantly.</div></div><div class="faq-item"><div class="faq-question">Can I cancel my booking? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Yes, cancellation policy depends on airline. We assist in refunds.</div></div><div class="faq-item"><div class="faq-question">Do you support refunds? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Absolutely. Full refund assistance as per airline policy.</div></div></div></section>
+    
+    
+    
+<!-- CONTACT + MAP SECTION -->
+<section class="contact-map-section" id="contactSection">
+
+  <div class="container">
+
+    <div class="section-title">
+      <h2>📍 Visit Our Office</h2>
+      <p>We are available for travel assistance & support</p>
+    </div>
+
+    <div class="contact-map-grid">
+
+      <!-- LEFT INFO -->
+      <div class="contact-info-card">
+
+        <h3>Dream Flight </h3>
+
+        <div class="contact-item">
+          <i class="fas fa-location-dot"></i>
+          <span>Salt Lake Sector V, Kolkata, West Bengal</span>
+        </div>
+
+        <div class="contact-item">
+          <i class="fas fa-phone"></i>
+          <span>+91 9876543210</span>
+        </div>
+
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <span>support@DreamFlight.com</span>
+        </div>
+
+        <div class="contact-item">
+          <i class="fas fa-clock"></i>
+          <span>Mon - Sat : 10 AM - 7 PM</span>
+        </div>
+
+        <button class="btn btn-whatsapp"
+          onclick="window.open('https://wa.me/919876543210','_blank')">
+          <i class="fab fa-whatsapp"></i>
+          Chat on WhatsApp
+        </button>
+
+      </div>
+
+      <!-- GOOGLE MAP -->
+      <div class="map-card">
+
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3683.811897993434!2d88.4172339759274!3d22.57972417947498!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a0275c14d3d93d1%3A0x44fdf6f8f2a8b3e7!2sSalt%20Lake%20Sector%20V%2C%20Bidhannagar%2C%20West%20Bengal!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+    <!-- Newsletter + Map combined -->
+    <section class="newsletter" id="contactSection"><div class="container"><h2>📱 Get Travel Deals on WhatsApp</h2><div class="newsletter-form"><input type="tel" placeholder="Your WhatsApp Number" id="whatsappNumber"><button class="btn btn-whatsapp" onclick="subscribeWhatsApp()">Subscribe Now</button></div><p style="margin-top: 20px; opacity:0.9;">📍 Office: Salt Lake, Kolkata | 📞 +91 9876543210 | Mon-Sat: 10AM-7PM</p></div></section>
+  </main>
+
+  <footer class="footer"><div class="container"><div class="footer-grid"><div><h3>Dream Flight </h3><p>Manual flight booking experts</p><p>IATA Member | MSME Registered</p></div><div><h4>Support</h4><p>Refund Policy</p><p>Terms & Conditions</p><p>Privacy Policy</p></div><div><h4>Popular Routes</h4><p>Kolkata → Delhi</p><p>Mumbai → Goa</p><p>Bangalore → Dubai</p></div><div><h4>Follow Us</h4><i class="fab fa-instagram" style="font-size: 24px; margin-right: 12px;"></i><i class="fab fa-facebook" style="font-size: 24px;"></i></div></div><div class="footer-bottom">© 2026 Dream Flight — Approximate fares, final price depends on airline.</div></div></footer>
+
+  <!-- Live Activity & Sticky CTA -->
+  <div class="live-activity" id="liveActivity">✈️ Anjali from Kolkata booked Mumbai flight 2 mins ago</div>
+  <div class="mobile-sticky-cta" id="bottomNav"><button onclick="scrollToSearch()"><i class="fas fa-search"></i> Book Flight</button><button onclick="window.open('https://wa.me/919876543210','_blank')"><i class="fab fa-whatsapp"></i> WhatsApp</button><button onclick="scrollToContact()"><i class="fas fa-phone"></i> Call Now</button></div>
+  <a href="https://wa.me/919876543210" class="floating-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+  <div id="toastMsg" class="toast"></div>
+</div>
+
+<script>
+  function closeOfferBar() { document.getElementById('topOfferBar').style.display = 'none'; }
+  function showToast(msg) { const t = document.getElementById('toastMsg'); t.textContent = `✅ ${msg}`; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3000); }
+  function toggleMobileMenu() { const menu = document.getElementById('mobileFullMenu'); const ham = document.getElementById('hamburgerIcon'); menu.classList.toggle('open'); ham.classList.toggle('active'); document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : ''; }
+  function scrollToSearch() { document.getElementById('searchSection').scrollIntoView({ behavior: 'smooth' }); }
+  function scrollToDeals() { document.getElementById('dealsSection').scrollIntoView({ behavior: 'smooth' }); }
+  function scrollToHome() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function scrollToContact() { document.getElementById('contactSection').scrollIntoView({ behavior: 'smooth' }); }
+  function searchFlightEstimate() {
+
+  const from = document.getElementById('fromCity').value;
+  const to = document.getElementById('toCity').value;
+
+  if (from && to) {
+
+    document.getElementById('estimateResult').innerHTML =
+      `✈️ Approx fare ${from} → ${to}: ₹${Math.floor(Math.random() * 4000 + 4000)}* 
+      <br><small style="color:#64748b;">
+      Final fare will be confirmed manually by our team.
+      </small>`;
+
+    // Show booking buttons
+    document.getElementById('bookingActions').style.display = 'flex';
+
+  } else {
+
+    document.getElementById('estimateResult').innerHTML =
+      '⚠️ Please enter both cities';
+
+    document.getElementById('bookingActions').style.display = 'none';
+  }
+}
+  // Countdown timers
+  function startCountdowns() { document.querySelectorAll('.countdown').forEach(el => { let hours = parseInt(el.dataset.hours); let totalSeconds = hours * 3600; const timer = setInterval(() => { if(totalSeconds <= 0) clearInterval(timer); else { totalSeconds--; const h = Math.floor(totalSeconds/3600); const m = Math.floor((totalSeconds%3600)/60); const s = totalSeconds%60; el.textContent = `${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`; } }, 1000); }); }
+  // Live activity rotation
+ const activities = [
+  "✈️ Anjali booked Mumbai flight 2 mins ago",
+  "🔥 3 new bookings for Goa today",
+  "💰 Save ₹500 on UPI payments",
+  "🌟 Priya from Delhi got Dubai ticket",
+  "📞 24/7 support active now"
+];
+
+let idx = 0;
+
+const liveDiv = document.getElementById('liveActivity');
+
+function showLiveActivity() {
+
+  liveDiv.innerHTML = activities[idx];
+
+  liveDiv.classList.remove("hide");
+  liveDiv.classList.add("show");
+
+  setTimeout(() => {
+    liveDiv.classList.remove("show");
+    liveDiv.classList.add("hide");
+  }, 5000);
+
+  idx = (idx + 1) % activities.length;
+}
+
+setTimeout(() => {
+
+  showLiveActivity();
+
+  setInterval(showLiveActivity, 10000);
+
+}, 5000);
+  
+  let lastScrollTop = 0;
+const bottomNav = document.getElementById('bottomNav');
+
+window.addEventListener('scroll', () => {
+  let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+  if (scrollTop > lastScrollTop && scrollTop > 100) {
+    bottomNav.classList.add('hide-bottom-nav');
+  } else {
+    bottomNav.classList.remove('hide-bottom-nav');
+  }
+
+  lastScrollTop = scrollTop;
+});
+</script>
+</body>
+</html>
